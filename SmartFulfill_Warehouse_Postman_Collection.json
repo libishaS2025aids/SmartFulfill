@@ -1,0 +1,510 @@
+{
+  "info": {
+    "_postman_id": "329a9672-de0c-470c-a9d7-65674bebee34",
+    "name": "SmartFulfill Autonomous Robotic Warehouse API",
+    "description": "Complete REST API Collection for testing SmartFulfill Autonomous Robotic Warehouse & Micro-Fulfillment System.\n\nIncludes endpoints for:\n- AMR Fleet Swarm & Telemetry\n- Automated 3x3 Warehouse Bins & Storage\n- Real-Time Inventory & Stock Adjustments\n- Pick Orders & Autonomous Simulation\n- Purchasing & Vendor Restocks\n- Accounting Ledger & Financial Reports\n- Security & Immutable Audit Logs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@smartfulfill.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Authenticates user and returns session identity and roles."
+          }
+        },
+        {
+          "name": "Get Profile / Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me?email=admin@smartfulfill.com",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"],
+              "query": [{ "key": "email", "value": "admin@smartfulfill.com" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboard & Telemetry",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/dashboard/summary",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dashboard", "summary"]
+            },
+            "description": "Returns high-level KPI metrics: active robots, pending orders, inventory valuation, and warehouse occupancy."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Inventory Management",
+      "item": [
+        {
+          "name": "Get All Inventory Allocations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/inventory",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory"]
+            }
+          }
+        },
+        {
+          "name": "Get Low Stock Alerts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/inventory/low-stock",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "low-stock"]
+            }
+          }
+        },
+        {
+          "name": "Adjust Stock in Bin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"binId\": 1,\n  \"quantity\": 20,\n  \"reason\": \"Manual stock replenishment cycle\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/inventory/adjust",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "adjust"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Products Catalog",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "Create New Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productCode\": \"SKU-IOT-SENSOR\",\n  \"productName\": \"Industrial LiDAR Rangefinder Sensor\",\n  \"productType\": \"GOODS\",\n  \"category\": \"Robotics Hardware\",\n  \"unitPrice\": 3200.00,\n  \"stockQuantity\": 40,\n  \"reorderLevel\": 8\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Warehouse 3x3 Rack Matrix",
+      "item": [
+        {
+          "name": "Get All 3x3 Bins",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/warehouse/bins",
+              "host": ["{{base_url}}"],
+              "path": ["api", "warehouse", "bins"]
+            }
+          }
+        },
+        {
+          "name": "Get Bin Details by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/warehouse/bins/1/details",
+              "host": ["{{base_url}}"],
+              "path": ["api", "warehouse", "bins", "1", "details"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. AMR Fleet & Telemetry",
+      "item": [
+        {
+          "name": "Get All AMR Robots",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/amrs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "amrs"]
+            }
+          }
+        },
+        {
+          "name": "Get Best Available Robot",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/amrs/best-available",
+              "host": ["{{base_url}}"],
+              "path": ["api", "amrs", "best-available"]
+            }
+          }
+        },
+        {
+          "name": "Create New AMR Robot",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"robotCode\": \"AMR007\",\n  \"robotName\": \"Phantom High-Speed Courier\",\n  \"batteryPercentage\": 100,\n  \"status\": \"AVAILABLE\",\n  \"currentLocation\": \"A1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/amrs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "amrs"]
+            }
+          }
+        },
+        {
+          "name": "Update AMR Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"AVAILABLE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/amrs/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "amrs", "1", "status"]
+            }
+          }
+        },
+        {
+          "name": "Update AMR Battery Level",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batteryPercentage\": 95\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/amrs/1/battery",
+              "host": ["{{base_url}}"],
+              "path": ["api", "amrs", "1", "battery"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Pick Orders & Simulation",
+      "item": [
+        {
+          "name": "Get All Pick Orders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Create New Pick Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"merchantId\": 1,\n  \"priority\": \"HIGH\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Auto-Assign Best AMR to Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/auto-assign",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "auto-assign"]
+            }
+          }
+        },
+        {
+          "name": "Execute Autonomous Simulation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/simulate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "simulate"]
+            }
+          }
+        },
+        {
+          "name": "Complete Pick Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/orders/1/complete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "1", "complete"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Purchasing & Vendors",
+      "item": [
+        {
+          "name": "Get All Purchase Orders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/purchases",
+              "host": ["{{base_url}}"],
+              "path": ["api", "purchases"]
+            }
+          }
+        },
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendorId\": 1,\n  \"expectedDate\": \"2026-10-15\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 25,\n      \"unitPrice\": 1800.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/purchases",
+              "host": ["{{base_url}}"],
+              "path": ["api", "purchases"]
+            }
+          }
+        },
+        {
+          "name": "Receive PO Goods into Warehouse",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/purchases/1/receive",
+              "host": ["{{base_url}}"],
+              "path": ["api", "purchases", "1", "receive"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Invoices & Payments",
+      "item": [
+        {
+          "name": "Get All Invoices",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/invoices",
+              "host": ["{{base_url}}"],
+              "path": ["api", "invoices"]
+            }
+          }
+        },
+        {
+          "name": "Record Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentType\": \"CUSTOMER\",\n  \"referenceType\": \"INVOICE\",\n  \"referenceId\": 1,\n  \"amount\": 3500.00,\n  \"paymentMethod\": \"BANK_TRANSFER\",\n  \"notes\": \"Payment settled via RTGS\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "payments"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. General Ledger & Reports",
+      "item": [
+        {
+          "name": "Get Chart of Accounts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/accounting/accounts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "accounting", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get Journal Transactions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/accounting/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "accounting", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Get Profit & Loss Statement",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/reports/profit-loss",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "profit-loss"]
+            }
+          }
+        },
+        {
+          "name": "Get Balance Sheet",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/reports/balance-sheet",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "balance-sheet"]
+            }
+          }
+        },
+        {
+          "name": "Get Robot Performance Metrics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/reports/robot-performance",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "robot-performance"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Audit Logs",
+      "item": [
+        {
+          "name": "Get Immutable Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/audit/logs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit", "logs"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
